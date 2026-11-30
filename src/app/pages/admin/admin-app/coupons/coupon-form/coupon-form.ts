@@ -45,6 +45,7 @@ export class AdminCouponForm {
         discountType: new FormControl<CouponDiscountType>('percentage', { nonNullable: true }),
         discountValue: new FormControl<number | null>(null, [Validators.required, Validators.min(0.01)]),
         durationMonths: new FormControl<number | null>(null, [Validators.min(1), Validators.pattern(/^\d+$/)]),
+        usageLimit: new FormControl<number | null>(null, [Validators.min(1), Validators.pattern(/^\d+$/)]),
         validForPlanType: new FormControl<CouponPlanType>('all', { nonNullable: true }),
         expirationDate: new FormControl('', { nonNullable: true }),
     });
@@ -75,7 +76,7 @@ export class AdminCouponForm {
         this.form.controls.code.setValue(upper);
     }
 
-    protected showError(name: 'code' | 'discountValue' | 'durationMonths'): boolean {
+    protected showError(name: 'code' | 'discountValue' | 'durationMonths' | 'usageLimit'): boolean {
         const control = this.form.controls[name];
         return control.touched && control.invalid;
     }
@@ -151,6 +152,7 @@ export class AdminCouponForm {
             discountValue: value.discountValue as number,
             validForPlanType: value.validForPlanType,
             durationMonths: value.durationMonths ?? null,
+            usageLimit: value.usageLimit ?? null,
             expirationDate: dateInputToExpiration(value.expirationDate),
         };
     }

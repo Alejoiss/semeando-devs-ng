@@ -50,6 +50,7 @@ export interface NewCouponInput {
     discountValue: number;
     validForPlanType: CouponPlanType;
     durationMonths: number | null;
+    usageLimit: number | null;
     expirationDate: Date | null;
 }
 

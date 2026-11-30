@@ -100,6 +100,7 @@ describe('AdminCouponService', () => {
             discountValue: 20,
             validForPlanType: 'all',
             durationMonths: 3,
+            usageLimit: 10,
             expirationDate: new Date('2026-12-25T23:59:59.000Z'),
             ...over,
         });
@@ -116,6 +117,7 @@ describe('AdminCouponService', () => {
                     discount_value: 20,
                     valid_for_plan_type: 'all',
                     duration_months: 3,
+                    usage_limit: 10,
                     expiration_date: '2026-12-25T23:59:59.000Z',
                 },
                 jasmine.objectContaining({ code: 'SEM-DATA', expiration_date: null }),

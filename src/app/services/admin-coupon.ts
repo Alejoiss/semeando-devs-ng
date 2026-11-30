@@ -55,6 +55,7 @@ export class AdminCouponService {
             discount_value: input.discountValue,
             valid_for_plan_type: input.validForPlanType,
             duration_months: input.durationMonths,
+            usage_limit: input.usageLimit,
             expiration_date: input.expirationDate?.toISOString() ?? null,
         }));
 
